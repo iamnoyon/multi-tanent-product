@@ -1,0 +1,9 @@
+2026-12-14 15:55:12 | INFO | root | Root endpoint accessed.
+2026-12-14 15:55:15 | INFO | Auth.Router | Login endpoint accessed.
+2026-12-14 16:40:30 | INFO | Auth.Service | New user registered: user@example2.com
+2026-12-15 14:13:15 | INFO | root | Root endpoint accessed.
+2026-12-17 16:49:10 | INFO | root | Root endpoint accessed.
+2026-12-17 17:35:17 | INFO | Auth.Service | New user registered: user@example5.com
+2026-12-26 11:08:30 | INFO | SuperAdmin | Super Admin is Created: superadmin@gmail.com
+2026-12-26 15:29:51 | INFO | SuperAdmin | Super Admin is Created: superadmin@gmail.com
+2026-12-26 15:57:49 | INFO | SuperAdmin | Super Admin is Created: superadmin@gmail.com
