@@ -1,6 +1,7 @@
 import logging
 from fastapi import HTTPException, status
 from app.modules.user.model import MasterUser
+from app.modules.businesses.model import Businesses
 from sqlalchemy.orm import Session, defer
 from app.core.security import (
     hash_password, 
@@ -66,9 +67,13 @@ async def user_email_login(req, db: Session):
             detail='User password not match!'
         )
 
+    schema_id = db.query(Businesses.schema_id).filter(Businesses.owner_id == user.id).scalar()
+    
     sub = {
         "id": user.id,
-        "email": user.email
+        "email": user.email,
+        "type": user.user_type,
+        "business_id": schema_id
     }
 
     token = create_access_token(sub)
@@ -183,6 +188,8 @@ async def user_info(sub, db: Session):
     user_email = sub['email']
 
     user = db.query(MasterUser).options(defer(MasterUser.password)).filter(MasterUser.email == user_email).first()
+    user_id = user.id if user else None
+
 
     if not user:
         raise HTTPException(
@@ -190,9 +197,16 @@ async def user_info(sub, db: Session):
             detail='User own information not found!'
         )
 
-    return{
+    # get business info
+    business = db.query(Businesses).filter(Businesses.owner_id == user_id).first()
+
+
+    return {
         "success": True,
         "status_code": 200,
-        "message": "User information retrive successfully!",
-        "data": user
+        "message": "User information retrieved successfully!",
+        "data": {
+            "user": user,
+            "business": business if business else None
     }
+}
