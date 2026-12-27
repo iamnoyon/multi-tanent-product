@@ -1,5 +1,6 @@
 import os
 import jwt
+from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 from pwdlib import PasswordHash
 from google.oauth2 import id_token
 from google.auth.transport import requests
@@ -63,12 +64,19 @@ def create_access_token(data: dict):
 
 # verify access token
 def verify_access_token(token: str):
-    payload = jwt.decode(
-        token,
-        SECRET_KEY,
-        algorithms=[ALGORITHM]
-    )
-    return payload
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+        return payload
+
+    except ExpiredSignatureError:
+        return None
+
+    except InvalidTokenError:
+        return None
 
 
 
@@ -85,3 +93,16 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
         )
 
     return payload
+
+
+def authorize(*allowed_types):
+    def checker(current_user = Depends(get_current_user)):
+        if current_user.get('user_type') not in allowed_types:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Permission denied"
+            )
+
+        return current_user
+
+    return checker

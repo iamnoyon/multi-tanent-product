@@ -72,7 +72,7 @@ async def user_email_login(req, db: Session):
     sub = {
         "id": user.id,
         "email": user.email,
-        "type": user.user_type,
+        "user_type": user.user_type,
         "business_id": schema_id
     }
 
