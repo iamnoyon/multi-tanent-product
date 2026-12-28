@@ -1,11 +1,15 @@
 # This is the main entry point for the FastAPI application.
 from app.core.logger import logger
+from pathlib import Path
 from app.core.db import engine, Base
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from app.register_route import register_router
 from fastapi.exceptions import RequestValidationError
 from app.core.create_superadmin import create_super_admin
+from fastapi.responses import HTMLResponse, FileResponse
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 # Create an instance of the FastAPI application
@@ -43,10 +47,12 @@ async def validation_exception_handler(
     )
 
 # Define a route for the root endpoint
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def read_root():
-    logger.info("Root endpoint accessed.")
-    return {"message": "Welcome to the FastAPI application!"}
+    return FileResponse(
+        BASE_DIR / "templates" / "index.html",
+        media_type="text/html"
+    )
 
 
 # Include the registration router in the main application
