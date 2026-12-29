@@ -66,7 +66,9 @@ def startup_event():
     try:
         with engine.connect():
             print("✅ PostgreSQL Connected Successfully!")
-            create_super_admin(flag=True)
+
+            # Create dummy supperadmin in the system
+            create_super_admin(flag=True) 
 
 
     except Exception as e:
