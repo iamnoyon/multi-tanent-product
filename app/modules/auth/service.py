@@ -67,13 +67,28 @@ async def user_email_login(req, db: Session):
             detail='User password not match!'
         )
 
-    schema_id = db.query(Businesses.schema_id).filter(Businesses.owner_id == user.id).scalar()
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your account is inactive. Please contact the administrator."
+        )
+
+    business = (db.query(Businesses.schema_id, Businesses.business_type)
+                .filter(Businesses.owner_id == user.id)
+                .first())
+    
+    if not business:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Business not found."
+        )
     
     sub = {
         "id": user.id,
         "email": user.email,
         "user_type": user.user_type,
-        "business_id": schema_id
+        "business_id": business.schema_id,
+        "business_type": business.business_type
     }
 
     token = create_access_token(sub)

@@ -10,6 +10,11 @@ class BusinessStatus(str, Enum):
     PENDING = "pending"
 
 
+class BusinessType(str, Enum):
+    CLOTHING_RETAIL = 'clothing_retail'
+    ELECTRONICS_RETAIL = 'electronics_retail'
+
+
 class Businesses(Base):
     __tablename__ = 'businesses'
     __table_args__ = {"schema": "public"}
@@ -17,6 +22,7 @@ class Businesses(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True, autoincrement=True)
     schema_id: Mapped[int] = mapped_column(nullable=False, unique=True)
     name: Mapped[str] = mapped_column(nullable=False)
+    business_type: Mapped[BusinessType] = mapped_column(nullable=False)
     owner_id: Mapped[int | None] = mapped_column(ForeignKey("master_users.id"), nullable=True)
     subscription_start: Mapped[datetime] = mapped_column(nullable=True)
     subscription_end: Mapped[datetime] = mapped_column(nullable=True)

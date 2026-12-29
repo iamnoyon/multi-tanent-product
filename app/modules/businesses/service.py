@@ -54,6 +54,7 @@ def create_business(req, db: Session):
         # Create business in public schema
         business = Businesses(
             name=req.business_name,
+            business_type=req.business_type,
             schema_id=gen_schema_id,
             owner_id = user_id,
         )
