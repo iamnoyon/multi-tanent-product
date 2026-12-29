@@ -19,6 +19,7 @@ def create_super_admin(flag):
             new_admin = MasterUser(
                 name = 'Super Admin',
                 email = admin_email,
+                phone = '018xxxxxxx',
                 password = hash_password(admin_pass),
                 user_type = '1x101',
                 auth_provider = "email",

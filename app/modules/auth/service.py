@@ -97,7 +97,7 @@ async def user_email_login(req, db: Session):
         "id": user.id,
         "name": user.name,
         "email": user.email,
-        "dob": user.dob,
+        "phone": user.phone,
         "auth_provider": user.auth_provider,
         "is_email_verified": user.is_email_verified,
         "status": user.is_active
