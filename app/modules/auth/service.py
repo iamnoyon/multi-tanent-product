@@ -77,7 +77,7 @@ async def user_email_login(req, db: Session):
                 .filter(Businesses.owner_id == user.id)
                 .first())
     
-    if not business:
+    if not business and user.user_type != '1x101':
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Business not found."
@@ -87,8 +87,8 @@ async def user_email_login(req, db: Session):
         "id": user.id,
         "email": user.email,
         "user_type": user.user_type,
-        "business_id": business.schema_id,
-        "business_type": business.business_type
+        "business_id": business.schema_id if business else None,
+        "business_type": business.business_type if business else None,
     }
 
     token = create_access_token(sub)

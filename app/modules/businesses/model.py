@@ -6,8 +6,10 @@ from enum import Enum
 
 class BusinessStatus(str, Enum):
     ACTIVE = "active"
-    SUSPENDED = "suspended"
+    INACTIVE = "inactive"
     PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"
 
 
 class BusinessType(str, Enum):
@@ -23,6 +25,7 @@ class Businesses(Base):
     schema_id: Mapped[int] = mapped_column(nullable=False, unique=True)
     name: Mapped[str] = mapped_column(nullable=False)
     business_type: Mapped[BusinessType] = mapped_column(nullable=False)
+    shop_location: Mapped[str] = mapped_column(nullable=True)
     owner_id: Mapped[int | None] = mapped_column(ForeignKey("master_users.id"), nullable=True)
     subscription_start: Mapped[datetime] = mapped_column(nullable=True)
     subscription_end: Mapped[datetime] = mapped_column(nullable=True)

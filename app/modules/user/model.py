@@ -8,8 +8,8 @@ class MasterUser(Base):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(nullable=False)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
+    phone: Mapped[str] = mapped_column(nullable=False)
     password: Mapped[str] = mapped_column(nullable=True)
-    dob: Mapped[date] = mapped_column(nullable=True)
     user_type: Mapped[str] = mapped_column(nullable=True) # Added new column 23/12/2026
     auth_provider: Mapped[str] = mapped_column(nullable=True)
     is_email_verified: Mapped[bool] = mapped_column(default=False)

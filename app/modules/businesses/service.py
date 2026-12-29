@@ -41,8 +41,8 @@ def create_business(req, db: Session):
         new_user = MasterUser(
             name = req.owner_name,
             email = req.owner_email,
+            phone = req.owner_phone,
             password = hash_password(req.owner_password),
-            dob = req.owner_dob,
             user_type = '2x202', #business owner type
             auth_provider = 'email',
         )
@@ -55,6 +55,7 @@ def create_business(req, db: Session):
         business = Businesses(
             name=req.business_name,
             business_type=req.business_type,
+            shop_location=req.shop_location,
             schema_id=gen_schema_id,
             owner_id = user_id,
         )
@@ -85,8 +86,27 @@ def create_business(req, db: Session):
         db.commit()
         db.refresh(business)
 
-        return business
+        return {
+            "success": True,
+            "status_code": status.HTTP_200_OK,
+            "message": "Business registered successfully. Awaiting administrator approval.",
+            "data": business
+        }
 
     except Exception:
         db.rollback()
         raise
+
+
+
+
+
+def get_business_list(db: Session):
+    business_list = db.query(Businesses).all()
+
+    return {
+        "success": True,
+        "status_code": status.HTTP_200_OK,
+        "message": "Business list retrived successfully!",
+        "data": business_list
+    }
