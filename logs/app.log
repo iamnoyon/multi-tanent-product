@@ -14,3 +14,6 @@
 2026-12-30 13:11:31 | INFO | Businesses.Service | Created new User: pritim@gmail.com
 2026-12-30 13:11:31 | INFO | Businesses.Service | Created new Business: Pritim House
 2026-12-30 13:11:31 | INFO | Businesses.Service | Created new Business schema: business_390327
+2026-12-30 14:36:09 | INFO | Auth.Service | User loggedIn by: purna@gmail.com
+2026-12-30 14:37:23 | INFO | Dependency.Tenant | Connected tenant schema: business_217939
+2026-12-30 14:39:58 | INFO | Auth.Service | User loggedIn by: pritim@gmail.com
