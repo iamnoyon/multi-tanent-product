@@ -18,11 +18,9 @@ def get_tenant_db(
 
     schema_name = f"business_{business.schema_id}"
 
-    db.connection(
-        execution_options={
-            "schema_translate_map": {
-                "tenant": schema_name
-            }
+    db.connection().execution_options(
+        schema_translate_map={
+            "tenant": schema_name
         }
     )
 
