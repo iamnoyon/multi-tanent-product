@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from app.core.db import get_tenant_db
+from app.dependencies.tenant import get_tenant_db
 from app.core.security import authorize
 
 router = APIRouter(prefix='/categories', tags=['Categories'])

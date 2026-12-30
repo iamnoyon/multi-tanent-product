@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from app.core.db import get_tenant_db
+from app.dependencies.tenant import get_tenant_db
 from .model import Products
 from app.core.security import authorize
 
