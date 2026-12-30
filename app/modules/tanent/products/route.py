@@ -6,9 +6,14 @@ from app.core.security import authorize
 
 router = APIRouter(prefix='/products', tags=['Products'])
 
+
+@router.post("/store", description='Tenant user can create their own product')
+def store_product():
+    return 'create'
+
 @router.get("/list")
 def get_products(
-    current_user = Depends(authorize('1x101', '2x202')),
+    current_user = Depends(authorize('2x202')),
     db: Session = Depends(get_tenant_db)
 ):
     return db.query(Products).all()

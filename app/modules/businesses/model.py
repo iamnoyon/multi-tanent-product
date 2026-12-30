@@ -5,8 +5,7 @@ from sqlalchemy import ForeignKey
 from enum import Enum
 
 class BusinessStatus(str, Enum):
-    ACTIVE = "active"
-    INACTIVE = "inactive"
+    SUSPENDED = "suspended"
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"

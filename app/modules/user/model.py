@@ -13,7 +13,7 @@ class MasterUser(Base):
     user_type: Mapped[str] = mapped_column(nullable=True) # Added new column 23/12/2026
     auth_provider: Mapped[str] = mapped_column(nullable=True)
     is_email_verified: Mapped[bool] = mapped_column(default=False)
-    is_active: Mapped[bool] = mapped_column(default=False)
+    is_active: Mapped[bool] = mapped_column(default=True)
     created_at: Mapped[datetime] = mapped_column(default=datetime.utcnow)
     created_by: Mapped[str] = mapped_column(nullable=False, default='system')
     updated_at: Mapped[datetime] = mapped_column(default=datetime.utcnow, onupdate=datetime.utcnow)
