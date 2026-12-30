@@ -1,4 +1,5 @@
 import random
+import logging
 from app.core.db import TenantBase
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -13,7 +14,7 @@ from math import ceil
 from app.modules.tanent.products.model import Products
 from app.modules.tanent.categories.model import Categories
 
-
+logger = logging.getLogger("Businesses.Service")
 
 def create_business(req, db: Session):
     try:
@@ -52,6 +53,8 @@ def create_business(req, db: Session):
         db.add(new_user)
         db.flush()
 
+        logger.info(f"Created new User: {new_user.email}")
+
         user_id = db.query(MasterUser.id).filter(MasterUser.email == req.owner_email).scalar()
 
         # Create business in public schema
@@ -66,6 +69,8 @@ def create_business(req, db: Session):
         db.add(business)
         db.flush()
 
+        logger.info(f"Created new Business: {business.name}")
+
         # Generate schema name
         schema_name = f"business_{gen_schema_id}"
 
@@ -73,6 +78,7 @@ def create_business(req, db: Session):
         db.execute(
             text(f'CREATE SCHEMA "{schema_name}"')
         )
+        logger.info(f"Created new Business schema: {schema_name}")
 
         # Map placeholder schema to actual schema
         connection = db.connection().execution_options(
@@ -128,6 +134,8 @@ def get_business_list(
     )
 
     total_pages = ceil(total / limit)
+
+    logger.info(f"Get all Business list.")
 
     return {
         "success": True,

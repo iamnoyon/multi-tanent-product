@@ -1,3 +1,4 @@
+import logging
 from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -5,6 +6,7 @@ from app.core.db import get_db
 from app.modules.businesses.model import Businesses
 from .active_business import get_active_business
 
+logger = logging.getLogger('Dependency.Tenant')
 
 def get_tenant_db(
     db: Session = Depends(get_db),
@@ -23,7 +25,6 @@ def get_tenant_db(
             "tenant": schema_name
         }
     )
-
-    print(f"Connected tenant schema: {schema_name}")
+    logger.info(f'Connected tenant schema: {schema_name}')
 
     return db

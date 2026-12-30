@@ -102,6 +102,7 @@ async def user_email_login(req, db: Session):
         "is_email_verified": user.is_email_verified,
         "status": user.is_active
     }
+    logger.info(f"User loggedIn by: {user.email}")
 
     return{
         "success": True,
@@ -162,6 +163,9 @@ async def user_google_login(req, db):
             "is_email_verified": new_user.is_email_verified,
             "status": new_user.is_active
         }
+
+        logger.info(f"User loggedIn by: {new_user.email}")
+
         return{
                 "success": True,
                 "status_code": 200,
@@ -187,6 +191,8 @@ async def user_google_login(req, db):
         "is_email_verified": existing_user.is_email_verified,
         "status": existing_user.is_active
     }
+
+    logger.info(f"User loggedIn by: {new_user.email}")
     
     return{
         "success": True,
@@ -215,6 +221,7 @@ async def user_info(sub, db: Session):
     # get business info
     business = db.query(Businesses).filter(Businesses.owner_id == user_id).first()
 
+    logger.info(f"Get user info by: {user.email}")
 
     return {
         "success": True,
