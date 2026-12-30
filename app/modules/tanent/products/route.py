@@ -13,7 +13,7 @@ def store_product():
 
 @router.get("/list")
 def get_products(
+    db: Session = Depends(get_tenant_db),
     current_user = Depends(authorize('2x202')),
-    db: Session = Depends(get_tenant_db)
 ):
     return db.query(Products).all()

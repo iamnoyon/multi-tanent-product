@@ -1,23 +1,31 @@
-from fastapi import Depends
-from app.core.db import get_db
+from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from app.core.security import get_current_user
+
+from app.core.db import get_db
+from app.modules.businesses.model import Businesses
 from .active_business import get_active_business
 
+
 def get_tenant_db(
-        db: Session = Depends(get_db), 
-        current_user=Depends(get_current_user),
-        has_user_active_business = Depends(get_active_business)
-        ):
+    db: Session = Depends(get_db),
+    business: Businesses = Depends(get_active_business),
+):
+    if not business:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Business access denied"
+        )
 
-    schema_name = f"business_{current_user['business_id']}" 
+    schema_name = f"business_{business.schema_id}"
 
-    connection = db.connection(
+    db.connection(
         execution_options={
             "schema_translate_map": {
                 "tenant": schema_name
             }
         }
     )
+
     print(f"Connected tenant schema: {schema_name}")
+
     return db

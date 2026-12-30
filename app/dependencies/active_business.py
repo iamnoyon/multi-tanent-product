@@ -9,11 +9,12 @@ def get_active_business(
         db: Session = Depends(get_db),
         current_user = Depends(get_current_user)):
     
-    if current_user.user_type == '2x202':
+    if current_user.get('user_type') == '2x202':
+        business_id = current_user.get('business_id')
         
         business = (
         db.query(Businesses)
-        .filter(Businesses.id == current_user.business_id)
+        .filter(Businesses.schema_id == business_id)
         .first())
 
         if not business:
@@ -22,9 +23,11 @@ def get_active_business(
             detail="Business not found"
             )
 
-        if not business.is_active:
+        if not business.status == 'approved':
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Your business is inactive. Please contact support."
+                detail="Your business is not approved. Please contact support."
             )
         return business
+
+    return None
